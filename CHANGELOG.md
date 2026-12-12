@@ -17,6 +17,16 @@
 
 ---
 
+## [v2.0.0] — تعميم الـ Agent للاستخدام العام (Open-Source Reusable Release)
+
+| التاريخ | الملف | المسؤول | إيه اللي اتغيّر؟ | السبب |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-12 | `.opencode/agents/evaluator.md` | Yasmin | تعميم تعليمات `@evaluator` لتشتغل على أي فكرة مشروع تخرج بدل ما تكون مقفولة على مشروع واحد | تمكين أي طالب/فريق من نسخ الـ Agent واستخدامه على مشروعه مباشرة |
+| 2026-12-12 | `templates/` + `examples/planner-ai/` | Yasmin | إضافة قوالب جاهزة (`about-me.template.md`, `research.template.md`) ونقل نتايج Planner AI كمثال حي في `examples/planner-ai/` | تسهيل البدء في دقيقتين مع عرض مثال حقيقي للمخرجات |
+| 2026-12-12 | `README.md` | Yasmin | إضافة خطوات Quick Start لتشغيل الـ Agent داخل OpenCode أو على Claude/ChatGPT/Gemini | إتاحة الاستخدام لكل الناس سواء عندهم OpenCode أو لأ |
+
+---
+
 ### قالب إضافة تعديل جديد (انسخي الصف ده لما تعدّلي أي حاجة)
 
 ```markdown

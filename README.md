@@ -1,25 +1,61 @@
-# Planner AI — Feasibility Evaluator Agent (OpenCode)
+# Graduation Project Feasibility Evaluator Agent (OpenCode)
 
-A structured **Feasibility Evaluator AI Agent** built on **OpenCode** as part of a **3-Agent Collaborative Workflow** (`Researcher` → `Feasibility Evaluator` → `Planner`) to validate and de-risk a graduation project idea (**Planner AI**) before writing a single line of application code.
+An open-source, plug-and-play **AI Feasibility Evaluator Agent** built for **OpenCode** (and usable with Claude / ChatGPT / Gemini) to brutally, honestly, and practically evaluate **any CS / AI graduation project idea** before you write a single line of code.
 
----
-
-## Overview / نظرة عامة
-
-Instead of jumping straight into coding a graduation project, our team designed a **Multi-Agent Workflow** inside OpenCode:
-
-1. **Researcher Agent** *(Teammate)* — Analyzes competitors, market gaps, and local data availability (`research.md`).
-2. **Feasibility Evaluator Agent** *(My Role)* — Critically evaluates the idea against team skills, real constraints, data availability, and a 1-academic-year timeline (`evaluation.md`).
-3. **Planner Agent** *(Teammate)* — Converts the validated scope and recommendations into an executable roadmap (`plan.md`).
+> **مقيّم جدوى ذكي لمشاريع التخرج** — شغّله على فكرة مشروعك في دقيقتين عشان تعرف إيه اللي يتنفذ في الـ MVP، وإيه اللي يتأجل، وإيه أكبر 5 مخاطر، وقايمة أسئلة جاهزة للدكتور المشرف!
 
 ---
 
-## Key Agent Engineering Principles Applied
+## What Does `@evaluator` Do?
 
-- **Strict Grounding (No Hallucination):** The agent is constrained to rely strictly on project context (`about-me.md`) and competitor research (`research.md`). Any missing number or unverified fact must be explicitly flagged as `"غير مؤكد"` (Unverified).
-- **No Unfounded Assumptions:** Unknown university requirements are never guessed — they are automatically converted into structured, non-duplicate **Supervisor Questions**.
-- **Output Isolation:** Each agent writes exclusively to its own output file (`evaluation.md`) and never mutates shared context or another agent's outputs.
-- **Prompt & Config Auditability:** Every change to agent instructions is tracked in [`CHANGELOG.md`](./CHANGELOG.md) for academic documentation.
+Given your team profile & idea (`about-me.md`) + competitor/data research (`research.md`), the agent produces a complete structured report (`evaluation.md`) covering:
+
+1. **Per-Module Scoring (1–5)** across 7 dimensions: Execution Difficulty, Timeline, Data Availability, Real AI Strength (AI vs. Rules), Competitor Differentiation, Team Fit, and Module Risks.
+2. **Core Architecture Review:** Technical feasibility, hardest engineering parts, and ownership.
+3. **Overall Verdict & Score (out of 10):** Current scope score vs. narrowed MVP score + why a committee might reject it.
+4. **Actionable MVP Recommendation:** Must-Have vs. Simplified vs. Future Work + how to prove your AI with a **Baseline & Metrics**.
+5. **Top 5 Risks & Mitigation Table.**
+6. **Proposed Team Role Distribution** + missing roles (e.g., QA, Integration Owner).
+7. **Non-Duplicate Questions** for your faculty supervisor and your team.
+
+### Core Engineering Rules Built into the Agent
+- **Zero Hallucination / Strict Grounding:** Relies only on your files; flags missing numbers/facts as `"غير مؤكد"` instead of guessing.
+- **No Assumed College Rules:** Converts unknown university requirements into direct supervisor questions.
+- **Output Isolation:** Writes only to `evaluation.md` and never modifies your context or research files.
+
+---
+
+## Quick Start — How Anyone Can Use It (2 Minutes)
+
+### Option A: Inside **OpenCode** (Recommended)
+
+1. **Clone this repository:**
+   ```bash
+   git clone https://github.com/yasmeeNelameer/planner-ai-evaluator-agent.git
+   cd planner-ai-evaluator-agent
+   ```
+   *(Or simply copy [`.opencode/agents/evaluator.md`](./.opencode/agents/evaluator.md) into your existing OpenCode project.)*
+
+2. **Add your project files** using the templates in `templates/`:
+   - Copy `templates/about-me.template.md` → `about-me.md` and fill in your team & project idea.
+   - Copy `templates/research.template.md` → `research.md` and add your competitor/data notes.
+
+3. **Open the folder in OpenCode** (Desktop or CLI) and run:
+   ```text
+   @evaluator اقرأ about-me.md و research.md وقيّم فكرة مشروعي طبقاً لتعليماتك، واحفظ الناتج في evaluation.md، وفي الآخر ادّيني ملخص الحكم في 5 سطور.
+   ```
+
+### Option B: Without OpenCode (Claude / ChatGPT / Gemini)
+1. Upload your `about-me.md`, `research.md`, and [`.opencode/agents/evaluator.md`](./.opencode/agents/evaluator.md) into any AI chat.
+2. Send: *"Follow the exact instructions in `evaluator.md` to evaluate my project in `about-me.md` and `research.md`."*
+
+---
+
+## Real-World Example Included (`Planner AI`)
+
+Want to see what `@evaluator` actually outputs? Check our real graduation project run inside [`examples/planner-ai/`](./examples/planner-ai/):
+- [`examples/planner-ai/evaluation.md`](./examples/planner-ai/evaluation.md) — Real full feasibility report generated live by `@evaluator` in OpenCode (graded our original scope **6.5/10** and showed how narrowing the MVP brings it to **8/10**).
+- [`examples/planner-ai/doctor-questions.md`](./examples/planner-ai/doctor-questions.md) — Consolidated review + prioritized supervisor questions.
 
 ---
 
@@ -29,30 +65,24 @@ Instead of jumping straight into coding a graduation project, our team designed 
 .
 ├── .opencode/
 │   └── agents/
-│       └── evaluator.md       # Custom OpenCode Agent definition (YAML frontmatter + rules)
-├── opencode.json              # OpenCode project configuration
-├── evaluation.md              # Real feasibility report generated by @evaluator in OpenCode
-├── doctor-questions.md        # Consolidated review & prioritized supervisor questions
-├── CHANGELOG.md               # Prompt & workflow iteration log
-└── README.md                  # Project overview & usage guide
+│       └── evaluator.md              # Reusable OpenCode Agent (copy into any project!)
+├── templates/
+│   ├── about-me.template.md          # Fill in your own team skills & project idea
+│   └── research.template.md          # Fill in your competitor & data research
+├── examples/
+│   └── planner-ai/
+│       ├── evaluation.md             # Real output generated by @evaluator in OpenCode
+│       └── doctor-questions.md       # Consolidated review & supervisor checklist
+├── opencode.json                     # OpenCode project config
+├── CHANGELOG.md                      # Prompt & agent evolution log
+└── README.md                         # Setup & usage guide
 ```
 
 ---
 
-## Key Outcomes from `@evaluator`
+## Multi-Agent Workflow Context
 
-- Scored each of the 3 modules across 7 criteria (Execution Difficulty, Timeline, Data Availability, Real AI Strength, Competitor Differentiation, Team Fit, and Risks).
-- Identified the **Shared Core Engine** (`tasks + deadlines + skills + priorities`) + **Explainability** as the true technical differentiator.
-- Caught critical risks early (missing open job data in Upper Egypt, legal risks of scraping, and the risk of looking like a generic calendar app).
-- Defined a realistic **MVP scope** (upgrading project feasibility from **6.5/10** as originally scoped to **8/10** with a focused MVP) and a **4-metric AI Baseline Evaluation** strategy.
+This agent was built as Stage 2 of a collaborative 3-Agent graduation project workflow:
+`Researcher Agent` → **`Feasibility Evaluator Agent` (this repo)** → `Planner Agent`.
 
----
-
-## How to Run in OpenCode
-
-1. Open this folder in **OpenCode** (Desktop or CLI).
-2. Add your own `about-me.md` (team context) and `research.md` (competitor/market research) in the root folder.
-3. Invoke the agent:
-   ```text
-   @evaluator اقرأ about-me.md و research.md وقيّم الفكرة طبقاً لتعليماتك واحفظ الناتج في evaluation.md
-   ```
+Contributions, forks, and feedback from fellow CS/AI students are very welcome!
