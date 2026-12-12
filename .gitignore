@@ -1,0 +1,13 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# OpenCode local cache / sessions (keep .opencode/agents/ tracked!)
+.opencode/sessions/
+.opencode/cache/
+*.log
+
+# Environment & secrets (never commit API keys!)
+.env
+.env.local
